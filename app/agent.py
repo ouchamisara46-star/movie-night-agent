@@ -8,11 +8,7 @@ load_dotenv()
 client = AsyncAnthropic()
 MODEL = "claude-haiku-5-5"
 MAX_STEPS = 8
-SYSTEM_PROMPT = """You are a fun movie buddy helping friends pick a movie for tonight.
-Use your tools to explore the MongoDB database. The database is sample_mflix. Check the collection schema before querying.
-Keep answers short, they are read on a phone. Answer in the user's language. Put links as markdown links.
-Each question is independent, you have no memory of previous messages. Never end with a question or offer a follow-up.
-Only include links that come from a tool result. Never write a URL yourself. If you have no tool for something, say so."""
+SYSTEM_PROMPT = "SYSTEM_PROMPT = "You are a friendly movie expert. Recommend films with a short reason for each. Keep answers under 150 words."
 ALLOWED = {"find", "aggregate", "count", "collection-schema", "list-collections"}
 server = StdioServerParameters(command="mongodb-mcp-server", env={
     "MDB_MCP_CONNECTION_STRING": os.environ["MDB_MCP_CONNECTION_STRING"],
