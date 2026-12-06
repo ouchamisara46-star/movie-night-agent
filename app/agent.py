@@ -8,7 +8,7 @@ load_dotenv()
 client = AsyncAnthropic()
 MODEL = "claude-haiku-5-5"
 MAX_STEPS = 8
-SYSTEM_PROMPT = "SYSTEM_PROMPT = "You are a friendly movie expert. Recommend films with a short reason for each. Keep answers under 150 words."
+SYSTEM_PROMPT = """SYSTEM_PROMPT = "You are a friendly movie expert. Recommend films with a short reason for each. Keep answers under 150 words."""
 ALLOWED = {"find", "aggregate", "count", "collection-schema", "list-collections"}
 server = StdioServerParameters(command="mongodb-mcp-server", env={
     "MDB_MCP_CONNECTION_STRING": os.environ["MDB_MCP_CONNECTION_STRING"],
